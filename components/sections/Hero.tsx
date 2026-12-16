@@ -1,31 +1,50 @@
+import Eyebrow from "@/components/Eyebrow";
 import Photo from "@/components/Photo";
-import { site } from "@/lib/config";
+import { fotos } from "@/lib/fotos";
 
 export default function Hero() {
   return (
     <section id="inicio">
-      <div className="relative isolate flex min-h-[calc(100svh-6rem)] items-end">
-        {site.fotos.hero ? (
-          <Photo src={site.fotos.hero} alt="Alunos do projeto treinando Jiu-Jitsu" priority sizes="100vw" className="!absolute inset-0 -z-20" />
-        ) : (
-          /* padrão de tatame enquanto não há foto */
-          <div aria-hidden className="absolute inset-0 -z-20 bg-[linear-gradient(#ffffff14_1px,transparent_1px),linear-gradient(90deg,#ffffff14_1px,transparent_1px)] bg-[size:12rem_6rem]" />
-        )}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 to-black/20" />
-        <div className="wrap w-full py-14">
-          <p className="mb-5 border-l-4 border-ouro pl-3 text-sm font-semibold">Projeto Social Sylvio Silva | Santa Luzia — MG</p>
-          <h1 className="font-display text-balance text-[clamp(3.25rem,8.5vw,7.25rem)] leading-[.92]">
-            <span className="block">Para muitos, o chão é o fim.</span>
+      <div className="relative isolate flex min-h-[100svh] items-end overflow-hidden">
+        <Photo
+          foto={fotos.hero}
+          preload
+          quality={85}
+          sizes="100vw"
+          className="!absolute inset-0 -z-20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/45 to-black/25"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 lg:bg-linear-to-r lg:from-black/80 lg:via-black/35 lg:to-transparent"
+        />
+
+        <div className="wrap w-full pt-28 pb-16 md:pb-24">
+          <Eyebrow className="mb-5">
+            Projeto Social Sylvio Silva | Santa Luzia — MG
+          </Eyebrow>
+          <h1 className="font-display text-balance text-[clamp(2.9rem,9vw,7.5rem)] leading-[0.92]">
+            <span className="block text-white">Para muitos, o chão é o fim.</span>
             <span className="block text-ouro">Para nós, é só o começo.</span>
           </h1>
-          <p className="texto mt-6 !text-white">Transformando vidas dentro e fora do tatame através do Jiu-Jitsu, da disciplina e do respeito.</p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
+            Transformando vidas dentro e fora do tatame através do Jiu-Jitsu, da
+            disciplina e do respeito.
+          </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#projeto" className="btn btn-ouro">Conheça nosso projeto</a>
-            <a href="#apoiar" className="btn btn-linha">Quero apoiar</a>
+            <a href="#projeto" className="btn btn-ouro w-full sm:w-auto">
+              Conheça nosso projeto
+            </a>
+            <a href="#apoiar" className="btn btn-linha w-full sm:w-auto">
+              Quero apoiar
+            </a>
           </div>
         </div>
       </div>
-      <div aria-hidden className="faixa" />
+      <div aria-hidden="true" className="faixa" />
     </section>
   );
 }

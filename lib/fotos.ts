@@ -1,0 +1,74 @@
+// Catálogo centralizado de fotografias e marca do projeto.
+// Para trocar ou adicionar uma foto:
+// 1. Salve o arquivo em `public/fotos/`.
+// 2. Importe aqui como módulo estático (para largura, altura e blur automáticos).
+// 3. Atualize `fotos` (seções) e/ou `galeria` (grade com lightbox).
+
+import type { StaticImageData } from "next/image";
+import logoOficial from "@/public/marca/logo.png";
+import turmaInfantil from "@/public/fotos/turma-infantil.jpg";
+import turmaJuvenil from "@/public/fotos/turma-juvenil.jpg";
+import equipeCompleta from "@/public/fotos/equipe-completa.jpg";
+import equipeMedalhas from "@/public/fotos/equipe-medalhas.jpg";
+import competicaoPodio from "@/public/fotos/competicao-podio.jpg";
+import competicaoPodioRecorte from "@/public/fotos/competicao-podio-recorte.jpg";
+
+export type Foto = {
+  src: StaticImageData;
+  ampliada?: StaticImageData;
+  alt: string;
+  categoria: "Alunos" | "Conquistas" | "Competições";
+  posicao: string;
+};
+
+export const logo = logoOficial;
+
+const catalogo = {
+  infantil: {
+    src: turmaInfantil,
+    alt: "Crianças do projeto sorrindo e posando com a equipe no tatame",
+    categoria: "Alunos",
+    posicao: "50% 60%",
+  },
+  juvenil: {
+    src: turmaJuvenil,
+    alt: "Adolescentes e crianças do projeto, de kimono, reunidos no tatame",
+    categoria: "Alunos",
+    posicao: "50% 66%",
+  },
+  completa: {
+    src: equipeCompleta,
+    alt: "Alunos de diferentes idades e equipe do Projeto Social Sylvio Silva reunidos no tatame",
+    categoria: "Alunos",
+    posicao: "50% 58%",
+  },
+  medalhas: {
+    src: equipeMedalhas,
+    alt: "Alunos do projeto reunidos no tatame, alguns exibindo medalhas",
+    categoria: "Conquistas",
+    posicao: "50% 54%",
+  },
+  podio: {
+    src: competicaoPodioRecorte,
+    ampliada: competicaoPodio,
+    alt: "Alunos do projeto com medalhas no pódio de uma competição de Jiu-Jitsu",
+    categoria: "Competições",
+    posicao: "50% 50%",
+  },
+} satisfies Record<string, Foto>;
+
+export const fotos = {
+  hero: { ...catalogo.infantil, posicao: "50% 40%" },
+  sobre: catalogo.juvenil,
+  missao: { ...catalogo.completa, posicao: "50% 60%" },
+  vitoria: catalogo.podio,
+  apoiar: catalogo.medalhas,
+};
+
+export const galeria: Foto[] = [
+  catalogo.infantil,
+  catalogo.medalhas,
+  catalogo.completa,
+  catalogo.podio,
+  catalogo.juvenil,
+];

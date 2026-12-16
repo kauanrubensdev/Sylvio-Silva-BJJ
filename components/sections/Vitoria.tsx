@@ -1,0 +1,34 @@
+import Eyebrow from "@/components/Eyebrow";
+import Photo from "@/components/Photo";
+import { fotos } from "@/lib/fotos";
+
+export default function Vitoria() {
+  return (
+    <section className="overflow-hidden bg-ouro text-black">
+      <div className="secao wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="revela lg:order-2 lg:col-span-5">
+          <Eyebrow numero="03" escuro>
+            Propósito
+          </Eyebrow>
+          <h2 className="mt-4 font-display text-balance text-[clamp(3rem,7vw,6rem)] leading-[0.92]">
+            A maior vitória acontece fora do pódio.
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-black/80">
+            Cada criança que encontra no tatame um lugar para aprender, evoluir
+            e acreditar em si mesma representa uma conquista. As medalhas são
+            importantes, mas os valores construídos ao longo do caminho são o
+            que realmente fazem a diferença.
+          </p>
+        </div>
+
+        <div className="lg:order-1 lg:col-span-7">
+          <Photo
+            foto={fotos.vitoria}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="aspect-[3/2] shadow-2xl"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

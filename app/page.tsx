@@ -1,8 +1,12 @@
 import Header from "@/components/Header";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/sections/Hero";
-import { Sobre, Missao, Vitoria } from "@/components/sections/Historia";
-import { Apoiar, Contato, Footer } from "@/components/sections/Apoio";
+import Sobre from "@/components/sections/Sobre";
+import Missao from "@/components/sections/Missao";
+import Vitoria from "@/components/sections/Vitoria";
+import Apoiar from "@/components/sections/Apoiar";
+import Contato from "@/components/sections/Contato";
+import Footer from "@/components/sections/Footer";
 
 export const revalidate = 86400; // mantém o ano do rodapé atualizado
 
@@ -10,7 +14,15 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main><Hero /><Sobre /><Missao /><Vitoria /><Gallery /><Apoiar /><Contato /></main>
+      <main id="conteudo" tabIndex={-1}>
+        <Hero />
+        <Sobre />
+        <Missao />
+        <Vitoria />
+        <Gallery />
+        <Apoiar />
+        <Contato />
+      </main>
       <Footer />
     </>
   );
