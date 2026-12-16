@@ -1,12 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/bebas-neue";
-import "@fontsource-variable/inter";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/config";
 
-const title = "Projeto Social Sylvio Silva — Jiu-Jitsu em Santa Luzia, MG";
+const bebasNeue = localFont({
+  src: "../node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-bebas",
+});
+
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const title = "Projeto Social Sylvio Silva | Jiu-Jitsu em Santa Luzia – MG";
 const description =
-  "Projeto social de Brazilian Jiu-Jitsu no São Benedito, em Santa Luzia — MG. Inclusão, disciplina, respeito e transformação de vidas para crianças e adolescentes.";
+  "Conheça o Projeto Social Sylvio Silva, iniciativa de Jiu-Jitsu em Santa Luzia, Minas Gerais, que promove inclusão social, disciplina e desenvolvimento de crianças e adolescentes através do esporte.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -14,11 +29,12 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Projeto Social Sylvio Silva",
-    "Brazilian Jiu-Jitsu",
-    "Jiu-Jitsu Santa Luzia",
-    "São Benedito Santa Luzia",
-    "Projeto social esportivo",
-    "Jiu-Jitsu infantil",
+    "Projeto social em Santa Luzia",
+    "Jiu-Jitsu em Santa Luzia",
+    "Jiu-Jitsu no São Benedito",
+    "Jiu-Jitsu para crianças e adolescentes",
+    "Inclusão social através do esporte",
+    "Brazilian Jiu-Jitsu Minas Gerais",
   ],
   applicationName: site.nome,
   robots: { index: true, follow: true },
@@ -47,6 +63,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
     name: site.nome,
+    description,
     sport: "Brazilian Jiu-Jitsu",
     url: site.url,
     logo: `${site.url}/marca/logo.png`,
@@ -61,7 +78,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth">
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${bebasNeue.variable} ${inter.variable}`}
+    >
       <body>
         <a
           href="#conteudo"

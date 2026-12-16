@@ -6,45 +6,63 @@ import { apoioUrl, site } from "@/lib/config";
 
 export default function Contato() {
   return (
-    <section id="contato" className="bg-carvao">
+    <section id="contato" className="border-t border-white/10 bg-carvao">
       <div className="secao wrap flex flex-col items-center text-center">
         <Logo
-          size={112}
+          size={96}
           alt="Logo do Projeto Social Sylvio Silva"
-          className="mb-8"
+          className="mb-6"
         />
         <Eyebrow numero="06">Contato</Eyebrow>
         <h2 className="titulo mt-4">Venha fazer parte do nosso time.</h2>
-        <p className="mt-6 text-lg font-semibold text-white">{site.nome}</p>
-        <p className="mt-2 flex items-center justify-center gap-2 text-nevoa">
+        <p className="texto mt-4 text-center">
+          Quer conhecer o projeto, saber mais sobre as aulas ou contribuir com
+          nossa missão? Entre em contato com nossa equipe.
+        </p>
+
+        <div className="mt-8 grid w-full max-w-3xl gap-px border border-white/15 bg-white/15 text-left sm:grid-cols-2">
+          <div className="bg-black/40 p-6">
+            <h3 className="font-display text-2xl tracking-wide text-ouro">
+              Quero participar do projeto
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-nevoa">
+              Para pais, responsáveis e crianças ou adolescentes que desejam
+              conhecer a iniciativa no São Benedito.
+            </p>
+          </div>
+          <div className="bg-black/40 p-6">
+            <h3 className="font-display text-2xl tracking-wide text-ouro">
+              Quero apoiar o projeto
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-nevoa">
+              Para doadores de kimonos, patrocinadores e voluntários que
+              acreditam na inclusão social pelo Jiu-Jitsu.
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-7 font-semibold text-white">{site.nome}</p>
+        <p className="mt-1.5 flex items-center justify-center gap-2 text-sm text-nevoa sm:text-base">
           <MapPin size={18} className="shrink-0 text-ouro" aria-hidden="true" />
           <span>{site.local}</span>
         </p>
 
-        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           <a
             href={site.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-ouro min-h-14 px-8 text-lg"
+            className="btn btn-ouro min-h-13 px-7"
           >
             <InstagramIcon size={20} />
-            <span>{site.instagramHandle}</span>
-          </a>
-          <a
-            href={site.instagramDM}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-linha min-h-14"
-          >
-            Enviar mensagem
+            <span>Falar pelo Instagram · {site.instagramHandle}</span>
           </a>
           {site.whatsapp && (
             <a
               href={apoioUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-linha min-h-14"
+              className="btn btn-linha min-h-13 px-7"
             >
               <MessageCircle size={18} aria-hidden="true" />
               <span>Chamar no WhatsApp</span>

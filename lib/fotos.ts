@@ -2,7 +2,7 @@
 // Para trocar ou adicionar uma foto:
 // 1. Salve o arquivo em `public/fotos/`.
 // 2. Importe aqui como módulo estático (para largura, altura e blur automáticos).
-// 3. Atualize `fotos` (seções) e/ou `galeria` (grade com lightbox).
+// 3. Atualize `fotos` (seções editoriais) e/ou `galeria` (acervo completo com lightbox).
 
 import type { StaticImageData } from "next/image";
 import logoOficial from "@/public/marca/logo.png";
@@ -57,12 +57,12 @@ const catalogo = {
   },
 } satisfies Record<string, Foto>;
 
+// Distribuição seletiva nas seções de destaque; as seções Missão e Como Apoiar são tipográficas
+// para dar respiro visual e evitar repetição antes e depois da Galeria.
 export const fotos = {
-  hero: { ...catalogo.infantil, posicao: "50% 40%" },
+  hero: { ...catalogo.infantil, posicao: "50% 36%" },
   sobre: catalogo.juvenil,
-  missao: { ...catalogo.completa, posicao: "50% 60%" },
   vitoria: catalogo.podio,
-  apoiar: catalogo.medalhas,
 };
 
 export const galeria: Foto[] = [

@@ -10,10 +10,10 @@ export default function Vitoria() {
           <Eyebrow numero="03" escuro>
             Propósito
           </Eyebrow>
-          <h2 className="mt-4 font-display text-balance text-[clamp(3rem,7vw,6rem)] leading-[0.92]">
+          <h2 className="mt-4 font-display text-balance text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.94]">
             A maior vitória acontece fora do pódio.
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-black/80">
+          <p className="mt-5 text-base leading-relaxed text-neutral-950 sm:text-lg">
             Cada criança que encontra no tatame um lugar para aprender, evoluir
             e acreditar em si mesma representa uma conquista. As medalhas são
             importantes, mas os valores construídos ao longo do caminho são o
@@ -25,7 +25,7 @@ export default function Vitoria() {
           <Photo
             foto={fotos.vitoria}
             sizes="(min-width: 1024px) 58vw, 100vw"
-            className="aspect-[3/2] shadow-2xl"
+            className="aspect-[3/2]"
           />
         </div>
       </div>

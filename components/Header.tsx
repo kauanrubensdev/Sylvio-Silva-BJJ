@@ -81,27 +81,28 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-[4.5rem] transition-colors duration-300 ${scrolled || open
-            ? "border-b border-white/10 bg-black/85 backdrop-blur-md"
-            : "bg-linear-to-b from-black/70 to-transparent"
-          }`}
+        className={`fixed inset-x-0 top-0 z-50 h-16 transition-colors duration-300 md:h-[4.5rem] ${
+          scrolled || open
+            ? "border-b border-white/10 bg-black/90 backdrop-blur-md"
+            : "bg-linear-to-b from-black/75 to-transparent"
+        }`}
       >
         <div className="wrap flex h-full items-center justify-between gap-4">
           <a
             href="#inicio"
-            aria-label="Projeto Social Sylvio Silva — início"
             onClick={() => setOpen(false)}
             className="flex items-center gap-3"
           >
-            <Logo size={44} alt="" preload />
+            <Logo size={42} alt="" eager />
             <span className="leading-none">
-              <span className="block font-display text-2xl tracking-wide text-white">
+              <span className="block font-display text-xl tracking-wide text-white md:text-2xl">
                 Sylvio Silva
               </span>
-              <span className="mt-0.5 block text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-ouro">
+              <span className="mt-0.5 block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ouro md:text-[0.6875rem]">
                 Projeto Social
               </span>
             </span>
+            <span className="sr-only"> — ir para o início</span>
           </a>
 
           <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
@@ -110,17 +111,24 @@ export default function Header() {
                 key={href}
                 href={href}
                 aria-current={ativo === href ? "location" : undefined}
-                className={`py-2 text-sm font-medium tracking-wide transition-colors hover:text-ouro ${ativo === href ? "text-ouro" : "text-white/90"
-                  }`}
+                className={`relative py-2 text-sm font-medium tracking-wide transition-colors hover:text-ouro ${
+                  ativo === href ? "text-ouro" : "text-white/90"
+                }`}
               >
                 {label}
+                {ativo === href && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-ouro"
+                  />
+                )}
               </a>
             ))}
           </nav>
 
           <a
             href={contato[1]}
-            className="btn btn-ouro hidden min-h-11 px-5 py-2.5 text-sm lg:inline-flex"
+            className="btn btn-ouro hidden min-h-10 px-5 py-2 text-sm lg:inline-flex"
           >
             Fale conosco
           </a>
@@ -134,7 +142,11 @@ export default function Header() {
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
+            {open ? (
+              <X size={26} aria-hidden="true" />
+            ) : (
+              <Menu size={26} aria-hidden="true" />
+            )}
           </button>
         </div>
       </header>
@@ -143,7 +155,7 @@ export default function Header() {
         <nav
           id="menu-mobile"
           aria-label="Menu móvel"
-          className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 flex flex-col justify-between overflow-y-auto bg-black px-6 py-8 lg:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between overflow-y-auto bg-black px-6 py-8 md:top-[4.5rem] lg:hidden"
         >
           <ul className="flex flex-col divide-y divide-white/10">
             {nav.map(([label, href], idx) => (
@@ -153,8 +165,9 @@ export default function Header() {
                   href={href}
                   aria-current={ativo === href ? "location" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block py-4 font-display text-4xl tracking-wide transition-colors hover:text-ouro ${ativo === href ? "text-ouro" : "text-white"
-                    }`}
+                  className={`block py-4 font-display text-4xl tracking-wide transition-colors hover:text-ouro ${
+                    ativo === href ? "text-ouro" : "text-white"
+                  }`}
                 >
                   {label}
                 </a>

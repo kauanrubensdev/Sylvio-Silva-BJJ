@@ -4,6 +4,7 @@ import type { Foto } from "@/lib/fotos";
 type PhotoProps = {
   foto: Pick<Foto, "src" | "alt" | "posicao">;
   className?: string;
+  imgClassName?: string;
   sizes?: string;
   quality?: 75 | 85;
   preload?: boolean;
@@ -12,6 +13,7 @@ type PhotoProps = {
 export default function Photo({
   foto,
   className = "",
+  imgClassName = "",
   sizes = "(min-width: 1024px) 50vw, 100vw",
   quality = 75,
   preload = false,
@@ -26,10 +28,9 @@ export default function Photo({
         quality={quality}
         placeholder="blur"
         preload={preload}
-        loading={preload ? "eager" : undefined}
         fetchPriority={preload ? "high" : undefined}
-        style={{ objectPosition: foto.posicao }}
-        className="object-cover"
+        style={imgClassName ? undefined : { objectPosition: foto.posicao }}
+        className={`object-cover ${imgClassName}`.trim()}
       />
     </div>
   );

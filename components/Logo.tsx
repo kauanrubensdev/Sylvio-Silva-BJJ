@@ -4,14 +4,14 @@ import { logo } from "@/lib/fotos";
 type LogoProps = {
   size: number;
   alt?: string;
-  preload?: boolean;
+  eager?: boolean;
   className?: string;
 };
 
 export default function Logo({
   size,
   alt = "Logo do Projeto Social Sylvio Silva",
-  preload = false,
+  eager = false,
   className = "",
 }: LogoProps) {
   return (
@@ -20,8 +20,7 @@ export default function Logo({
       alt={alt}
       width={size}
       height={size}
-      preload={preload}
-      loading={preload ? "eager" : undefined}
+      loading={eager ? "eager" : undefined}
       className={`shrink-0 select-none ${className}`}
     />
   );

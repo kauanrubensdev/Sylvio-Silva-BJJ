@@ -4,7 +4,8 @@ import { join } from "node:path";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Projeto Social Sylvio Silva — Jiu-Jitsu em Santa Luzia, MG";
+export const alt =
+  "Projeto Social Sylvio Silva — Jiu-Jitsu em Santa Luzia, MG";
 
 export default async function Og() {
   const root = process.cwd();
@@ -26,73 +27,97 @@ export default async function Og() {
     <div
       style={{
         position: "relative",
-        width: "100%",
-        height: "100%",
+        width: 1200,
+        height: 630,
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: 64,
         backgroundColor: "#000000",
         color: "#ffffff",
-        borderBottom: "14px solid #f2b807",
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={fotoData}
         alt=""
+        width={1200}
+        height={630}
         style={{
           position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
+          top: 0,
+          left: 0,
+          width: 1200,
+          height: 630,
           objectFit: "cover",
-          objectPosition: "50% 40%",
+          objectPosition: "50% 42%",
         }}
       />
       <div
         style={{
           position: "absolute",
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: 1200,
+          height: 630,
           background:
-            "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.4) 100%)",
+            "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.42) 100%)",
         }}
       />
-
-      <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoData} alt="" width={140} height={140} />
-      </div>
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          width: 1200,
+          height: 14,
+          backgroundColor: "#f2b807",
+        }}
+      />
 
       <div
         style={{
           position: "relative",
+          width: 1200,
+          height: 616,
           display: "flex",
           flexDirection: "column",
-          gap: 16,
+          justifyContent: "space-between",
+          padding: "56px 64px",
         }}
       >
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoData} alt="" width={132} height={132} />
+        </div>
+
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            fontFamily: "Bebas",
-            fontSize: 78,
-            lineHeight: 0.94,
+            gap: 14,
           }}
         >
-          <span style={{ color: "#ffffff" }}>PARA MUITOS, O CHÃO É O FIM.</span>
-          <span style={{ color: "#f2b807" }}>PARA NÓS, É SÓ O COMEÇO.</span>
-        </div>
-        <div
-          style={{
-            fontSize: 24,
-            letterSpacing: "0.08em",
-            color: "#e5e5e5",
-            fontWeight: 600,
-          }}
-        >
-          Projeto Social Sylvio Silva • Santa Luzia — MG
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontFamily: "Bebas",
+              fontSize: 78,
+              lineHeight: 0.94,
+            }}
+          >
+            <span style={{ color: "#ffffff" }}>PARA MUITOS, O CHÃO É O FIM.</span>
+            <span style={{ color: "#f2b807" }}>PARA NÓS, É SÓ O COMEÇO.</span>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 24,
+              letterSpacing: "0.08em",
+              color: "#e5e5e5",
+              fontWeight: 600,
+            }}
+          >
+            Projeto Social Sylvio Silva • São Benedito, Santa Luzia — MG
+          </div>
         </div>
       </div>
     </div>,

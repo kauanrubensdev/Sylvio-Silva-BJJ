@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "nextjs", "jsx-a11y", "typescript"],
+  "ignorePatterns": [".next/**", "out/**", "assets/**"],
+  "rules": {
+    "react/react-in-jsx-scope": "off"
+  }
+}

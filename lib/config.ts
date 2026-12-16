@@ -7,16 +7,15 @@ export const site = {
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://sylvio-silva-bjj.vercel.app",
   local: "São Benedito — Santa Luzia, Minas Gerais",
-  cidade: "Santa Luzia — MG",
+  localCurto: "São Benedito — Santa Luzia, MG",
   instagram: "https://www.instagram.com/projetosylviosilva/",
   instagramHandle: "@projetosylviosilva",
-  instagramDM: "https://ig.me/m/projetosylviosilva",
-  whatsapp: "", // só números, com DDI e DDD; vazio oculta o botão
+  whatsapp: "", // só números, com DDI e DDD; vazio direciona para o Instagram oficial
 };
 
 export const apoioUrl = site.whatsapp
   ? `https://wa.me/${site.whatsapp}`
-  : site.instagramDM;
+  : site.instagram;
 
 export const nav = [
   ["Início", "#inicio"],
