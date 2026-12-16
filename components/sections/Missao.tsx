@@ -36,9 +36,8 @@ export default function Missao() {
             Formando pessoas. Construindo futuros.
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-700 md:text-lg">
-            No bairro São Benedito, em Santa Luzia, o Jiu-Jitsu atua como
-            ferramenta de inclusão social através do esporte e de convivência
-            saudável para crianças e adolescentes.
+            Os quatro pilares que orientam cada treino e fortalecem o caráter
+            dos nossos alunos dentro e fora do tatame.
           </p>
         </div>
 

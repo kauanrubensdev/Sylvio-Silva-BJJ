@@ -34,8 +34,8 @@ export default function Apoiar() {
           <h2 className="titulo mt-4">Faça parte dessa transformação.</h2>
           <p className="texto mt-5">
             Um projeto social cresce quando pessoas acreditam no mesmo
-            propósito. Cada contribuição fortalece o nosso trabalho e ajuda a
-            ampliar as oportunidades oferecidas aos alunos.
+            propósito. Cada apoio fortalece as aulas e amplia o alcance do nosso
+            trabalho com os alunos.
           </p>
           <a
             href={apoioUrl}

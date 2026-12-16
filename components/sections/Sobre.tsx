@@ -10,15 +10,15 @@ export default function Sobre() {
           <Eyebrow numero="01">O Projeto</Eyebrow>
           <h2 className="titulo">Muito além do tatame.</h2>
           <p className="texto">
-            O Projeto Social Sylvio Silva acredita que o Jiu-Jitsu pode
-            transformar vidas. Por meio do esporte, buscamos oferecer a crianças
-            e adolescentes oportunidades de desenvolvimento, convivência e
-            aprendizado.
+            O Projeto Social Sylvio Silva utiliza o Jiu-Jitsu para abrir novos
+            caminhos no bairro São Benedito, em Santa Luzia. Por meio do
+            esporte, oferecemos a crianças e adolescentes um espaço acolhedor de
+            convivência, aprendizado e crescimento.
           </p>
           <p className="texto">
-            Dentro do tatame, ensinamos disciplina, respeito e perseverança.
-            Fora dele, incentivamos valores que ajudam nossos alunos a construir
-            novos caminhos.
+            No dia a dia do tatame, cultivamos compromisso, constância e
+            espírito de equipe — valores que acompanham cada aluno na escola, em
+            casa e na comunidade.
           </p>
           <p className="border-l-4 border-ouro pl-4 text-lg font-medium leading-snug text-white sm:text-xl">
             Mais do que formar atletas, queremos contribuir para a formação de

@@ -2,7 +2,7 @@ import { MapPin, MessageCircle } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
 import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/Instagram";
-import { apoioUrl, site } from "@/lib/config";
+import { apoioUrl, participarUrl, site } from "@/lib/config";
 
 export default function Contato() {
   return (
@@ -47,25 +47,46 @@ export default function Contato() {
           <span>{site.local}</span>
         </p>
 
-        <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ouro min-h-13 px-7"
-          >
-            <InstagramIcon size={20} />
-            <span>Falar pelo Instagram · {site.instagramHandle}</span>
-          </a>
-          {site.whatsapp && (
+        <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          {site.whatsapp ? (
+            <>
+              <a
+                href={participarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ouro min-h-13 px-7"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>Participar pelo WhatsApp</span>
+              </a>
+              <a
+                href={apoioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-linha min-h-13 px-7"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>Apoiar pelo WhatsApp</span>
+              </a>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-linha min-h-13 px-7"
+              >
+                <InstagramIcon size={18} />
+                <span>{site.instagramHandle}</span>
+              </a>
+            </>
+          ) : (
             <a
-              href={apoioUrl}
+              href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-linha min-h-13 px-7"
+              className="btn btn-ouro min-h-13 px-7"
             >
-              <MessageCircle size={18} aria-hidden="true" />
-              <span>Chamar no WhatsApp</span>
+              <InstagramIcon size={20} />
+              <span>Falar pelo Instagram · {site.instagramHandle}</span>
             </a>
           )}
         </div>
