@@ -95,14 +95,6 @@ html:has(dialog[open]) {
     }
   }
 
-  .eyebrow::before {
-    content: "";
-    width: 2rem;
-    height: 2px;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-
   .eyebrow-escuro {
     color: #000;
   }
