@@ -9,9 +9,19 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
+:root {
+  --header-h: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -139,7 +149,7 @@ html:has(dialog[open]) {
     color: #000;
   }
 
-  /* ponteira da faixa: elemento de assinatura */
+  /* ponteira da faixa: elemento de assinatura usado no rodapé */
   .faixa {
     height: 1.25rem;
     background: linear-gradient(
@@ -152,6 +162,25 @@ html:has(dialog[open]) {
       var(--color-ouro) 80% 82%,
       var(--color-carvao) 82%
     );
+  }
+
+  .hero-marquee {
+    display: flex;
+    width: max-content;
+    animation: hero-marquee 32s linear infinite;
+  }
+
+  .hero-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -179,5 +208,16 @@ html:has(dialog[open]) {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-marquee {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-marquee-dup {
+    display: none;
   }
 }

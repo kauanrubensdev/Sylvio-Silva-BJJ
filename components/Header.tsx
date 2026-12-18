@@ -81,10 +81,10 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-16 transition-colors duration-300 md:h-[4.5rem] ${
+        className={`fixed inset-x-0 top-0 z-50 h-[var(--header-h)] border-b border-white/10 transition-colors duration-300 ${
           scrolled || open
-            ? "border-b border-white/10 bg-black/90 backdrop-blur-md"
-            : "bg-linear-to-b from-black/75 to-transparent"
+            ? "bg-black/95 backdrop-blur-md"
+            : "bg-black/88 backdrop-blur-md"
         }`}
       >
         <div className="wrap flex h-full items-center justify-between gap-4">
@@ -155,7 +155,7 @@ export default function Header() {
         <nav
           id="menu-mobile"
           aria-label="Menu móvel"
-          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between overflow-y-auto bg-black px-6 py-8 md:top-[4.5rem] lg:hidden"
+          className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col justify-between overflow-y-auto bg-black px-6 py-8 lg:hidden"
         >
           <ul className="flex flex-col divide-y divide-white/10">
             {nav.map(([label, href], idx) => (

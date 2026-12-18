@@ -6,6 +6,7 @@
 
 import type { StaticImageData } from "next/image";
 import logoOficial from "@/public/marca/logo.png";
+import sylvioRetrato from "@/public/fotos/sylviomelhorado.webp";
 import turmaInfantil from "@/public/fotos/turma-infantil.jpg";
 import turmaJuvenil from "@/public/fotos/turma-juvenil.jpg";
 import equipeCompleta from "@/public/fotos/equipe-completa.jpg";
@@ -22,6 +23,11 @@ export type Foto = {
 };
 
 export const logo = logoOficial;
+
+export const sylvioHero = {
+  src: sylvioRetrato,
+  alt: "Professor Sylvio Silva vestindo kimono branco do Projeto Social Sylvio Silva",
+};
 
 const catalogo = {
   infantil: {
@@ -57,10 +63,8 @@ const catalogo = {
   },
 } satisfies Record<string, Foto>;
 
-// Distribuição seletiva nas seções de destaque; as seções Missão e Como Apoiar são tipográficas
-// para dar respiro visual e evitar repetição antes e depois da Galeria.
+// Distribuição seletiva nas seções de destaque; a fotografia de grupo infantil permanece na galeria.
 export const fotos = {
-  hero: { ...catalogo.infantil, posicao: "50% 36%" },
   sobre: catalogo.juvenil,
   vitoria: catalogo.podio,
 };
