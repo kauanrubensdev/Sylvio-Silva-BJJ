@@ -6,6 +6,7 @@
   --color-carvao: #141414;
   --color-nevoa: #bdbdbd;
   --font-display: var(--font-bebas), Impact, sans-serif;
+  --font-hero: var(--font-barlow-condensed), var(--font-bebas), Impact, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -159,7 +160,7 @@ html:has(dialog[open]) {
   .hero-marquee {
     display: flex;
     width: max-content;
-    animation: hero-marquee 32s linear infinite;
+    animation: hero-marquee 26s linear infinite;
   }
 
   .hero-marquee:hover {

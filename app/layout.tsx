@@ -11,6 +11,23 @@ const bebasNeue = localFont({
   variable: "--font-bebas",
 });
 
+const barlowCondensed = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2",
+      weight: "800",
+      style: "italic",
+    },
+    {
+      path: "../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-barlow-condensed",
+});
+
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   weight: "100 900",
@@ -81,7 +98,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html
       lang="pt-BR"
       data-scroll-behavior="smooth"
-      className={`${bebasNeue.variable} ${inter.variable}`}
+      className={`${bebasNeue.variable} ${barlowCondensed.variable} ${inter.variable}`}
     >
       <body>
         <a
