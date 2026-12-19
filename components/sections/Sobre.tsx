@@ -17,7 +17,7 @@ export default function Sobre() {
           <p
             className="texto"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "60ms" } as CSSProperties}
+            style={{ "--reveal-delay": "90ms" } as CSSProperties}
           >
             O Projeto Social Sylvio Silva utiliza o Jiu-Jitsu para abrir novos
             caminhos no bairro São Benedito, em Santa Luzia. Por meio do
@@ -27,7 +27,7 @@ export default function Sobre() {
           <p
             className="texto"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+            style={{ "--reveal-delay": "180ms" } as CSSProperties}
           >
             No dia a dia do tatame, cultivamos compromisso, constância e
             espírito de equipe — valores que acompanham cada aluno na escola, em
@@ -36,7 +36,7 @@ export default function Sobre() {
           <p
             className="border-l-4 border-ouro pl-4 text-lg font-medium leading-snug text-white sm:text-xl"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "180ms" } as CSSProperties}
+            style={{ "--reveal-delay": "260ms" } as CSSProperties}
           >
             Mais do que formar atletas, queremos contribuir para a formação de
             pessoas.
@@ -48,6 +48,7 @@ export default function Sobre() {
             foto={fotos.sobre}
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="aspect-[4/3] lg:aspect-[5/4]"
+            parallax
           />
         </div>
       </div>

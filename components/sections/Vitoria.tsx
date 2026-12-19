@@ -20,7 +20,7 @@ export default function Vitoria() {
           <p
             className="mt-5 text-base leading-relaxed text-neutral-950 sm:text-lg"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "80ms" } as CSSProperties}
+            style={{ "--reveal-delay": "100ms" } as CSSProperties}
           >
             Cada criança que encontra no tatame um lugar para aprender, evoluir
             e acreditar em si mesma representa uma conquista. As medalhas são
@@ -34,6 +34,7 @@ export default function Vitoria() {
             foto={fotos.vitoria}
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="aspect-[3/2]"
+            parallax
           />
         </div>
       </div>

@@ -20,14 +20,18 @@ export default function Contato() {
         <h2 className="titulo mt-4" data-reveal="text">
           Venha fazer parte do nosso time.
         </h2>
-        <p className="texto mt-4 text-center" data-reveal="fade-up">
+        <p
+          className="texto mt-4 text-center"
+          data-reveal="fade-up"
+          style={{ "--reveal-delay": "90ms" } as CSSProperties}
+        >
           Quer conhecer o projeto, saber mais sobre as aulas ou contribuir com
           nossa missão? Entre em contato com nossa equipe.
         </p>
 
         <div
           data-reveal="fade-up"
-          style={{ "--reveal-delay": "80ms" } as CSSProperties}
+          style={{ "--reveal-delay": "150ms" } as CSSProperties}
           className="mt-8 grid w-full max-w-3xl gap-px border border-white/15 bg-white/15 text-left sm:grid-cols-2"
         >
           <div className="bg-black/40 p-6">
@@ -58,7 +62,7 @@ export default function Contato() {
 
         <div
           data-reveal="fade-up"
-          style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          style={{ "--reveal-delay": "210ms" } as CSSProperties}
           className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
         >
           {site.whatsapp ? (

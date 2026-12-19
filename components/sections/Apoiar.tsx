@@ -37,7 +37,11 @@ export default function Apoiar() {
           <h2 className="titulo mt-4" data-reveal="text">
             Faça parte dessa transformação.
           </h2>
-          <p className="texto mt-5" data-reveal="fade-up">
+          <p
+            className="texto mt-5"
+            data-reveal="fade-up"
+            style={{ "--reveal-delay": "90ms" } as CSSProperties}
+          >
             Um projeto social cresce quando pessoas acreditam no mesmo
             propósito. Cada apoio fortalece as aulas e amplia o alcance do nosso
             trabalho com os alunos.
@@ -47,7 +51,7 @@ export default function Apoiar() {
             target="_blank"
             rel="noopener noreferrer"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "100ms" } as CSSProperties}
+            style={{ "--reveal-delay": "170ms" } as CSSProperties}
             className="btn btn-ouro mt-7"
           >
             Quero apoiar o projeto
@@ -59,7 +63,7 @@ export default function Apoiar() {
           <p
             className="mt-4 max-w-sm text-sm leading-relaxed text-nevoa"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "160ms" } as CSSProperties}
+            style={{ "--reveal-delay": "240ms" } as CSSProperties}
           >
             {site.whatsapp
               ? `Atendimento direto pelo WhatsApp oficial ou pelo Instagram ${site.instagramHandle}.`
@@ -74,8 +78,8 @@ export default function Apoiar() {
           {possibilidades.map(({ Icon, nome, desc }, index) => (
             <li
               key={nome}
-              data-reveal="fade-up"
-              style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
+              data-reveal="stagger"
+              style={{ "--reveal-delay": `${index * 120}ms` } as CSSProperties}
               className="grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6"
             >
               <span className="mt-1 grid size-11 shrink-0 place-items-center border border-ouro/40 bg-ouro/10 text-ouro">

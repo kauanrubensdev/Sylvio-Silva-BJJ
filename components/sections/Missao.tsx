@@ -39,7 +39,7 @@ export default function Missao() {
           <p
             className="mt-5 max-w-md text-base leading-relaxed text-neutral-700 md:text-lg"
             data-reveal="fade-up"
-            style={{ "--reveal-delay": "80ms" } as CSSProperties}
+            style={{ "--reveal-delay": "100ms" } as CSSProperties}
           >
             Os quatro pilares que orientam cada treino e fortalecem o caráter
             dos nossos alunos dentro e fora do tatame.
@@ -53,8 +53,8 @@ export default function Missao() {
           {pilares.map(({ Icon, nome, desc }, index) => (
             <li
               key={nome}
-              data-reveal="fade-up"
-              style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
+              data-reveal="stagger"
+              style={{ "--reveal-delay": `${index * 120}ms` } as CSSProperties}
               className="grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6 sm:py-7"
             >
               <span className="mt-0.5 grid size-12 shrink-0 place-items-center border border-black/15 bg-ouro/25 text-black">

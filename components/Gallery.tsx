@@ -96,9 +96,9 @@ export default function Gallery() {
             return (
               <li
                 key={`${f.categoria}-${n}`}
-                data-reveal="image"
+                data-reveal="gallery"
                 style={
-                  { "--reveal-delay": `${(n % 3) * 80}ms` } as CSSProperties
+                  { "--reveal-delay": `${(n % 3) * 110}ms` } as CSSProperties
                 }
                 className={layout.item}
               >
