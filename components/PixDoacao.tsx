@@ -7,8 +7,6 @@ import Eyebrow from "@/components/Eyebrow";
 import { pix } from "@/lib/config";
 import qrCodePix from "@/public/pix/qrcode-pix.png";
 
-type Copiado = "pix" | "chave" | null;
-
 async function copiar(texto: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -35,7 +33,7 @@ async function copiar(texto: string): Promise<boolean> {
 }
 
 export default function PixDoacao() {
-  const [copiado, setCopiado] = useState<Copiado>(null);
+  const [copiado, setCopiado] = useState(false);
   const [falha, setFalha] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -45,24 +43,22 @@ export default function PixDoacao() {
     };
   }, []);
 
-  const acionar = async (tipo: "pix" | "chave") => {
-    const ok = await copiar(tipo === "pix" ? pix.copiaECola : pix.chave);
+  const acionar = async () => {
+    const ok = await copiar(pix.copiaECola);
     setFalha(!ok);
-    setCopiado(ok ? tipo : null);
+    setCopiado(ok);
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      setCopiado(null);
+      setCopiado(false);
       setFalha(false);
     }, 3500);
   };
 
   const mensagem = falha
     ? "Não foi possível copiar automaticamente. Selecione e copie a chave Pix acima."
-    : copiado === "pix"
+    : copiado
       ? "Código Pix Copia e Cola copiado! Cole no aplicativo do seu banco."
-      : copiado === "chave"
-        ? "Chave Pix copiada!"
-        : "";
+      : "";
 
   return (
     <div
@@ -97,32 +93,18 @@ export default function PixDoacao() {
             </div>
           </dl>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-6">
             <button
               type="button"
-              onClick={() => acionar("pix")}
+              onClick={acionar}
               className="btn btn-ouro w-full sm:w-auto"
             >
-              {copiado === "pix" ? (
+              {copiado ? (
                 <Check size={18} aria-hidden="true" />
               ) : (
                 <Copy size={18} aria-hidden="true" />
               )}
-              <span>{copiado === "pix" ? "Pix copiado!" : "Copiar Pix"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => acionar("chave")}
-              className="btn btn-linha w-full sm:w-auto"
-            >
-              {copiado === "chave" ? (
-                <Check size={18} aria-hidden="true" />
-              ) : (
-                <Copy size={18} aria-hidden="true" />
-              )}
-              <span>
-                {copiado === "chave" ? "Chave copiada!" : "Copiar chave"}
-              </span>
+              <span>{copiado ? "Código Pix copiado!" : "Copiar código Pix"}</span>
             </button>
           </div>
 
@@ -149,7 +131,7 @@ export default function PixDoacao() {
             Aponte a câmera do app do seu banco para o QR Code
           </p>
           <p className="mt-1 text-xs font-semibold tracking-[0.14em] text-ouro uppercase">
-            Pix permanente · Sem valor fixo
+            Doe qualquer valor
           </p>
         </div>
       </div>
