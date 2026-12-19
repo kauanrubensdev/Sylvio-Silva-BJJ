@@ -81,11 +81,10 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-[var(--header-h)] border-b border-white/10 transition-colors duration-300 ${
-          scrolled || open
-            ? "bg-black/95 backdrop-blur-md"
-            : "bg-black/88 backdrop-blur-md"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 h-[var(--header-h)] border-b border-white/10 transition-colors duration-300 ${scrolled || open
+          ? "bg-black/95 backdrop-blur-md"
+          : "bg-black/88 backdrop-blur-md"
+          }`}
       >
         <div className="wrap flex h-full items-center justify-between gap-2 sm:gap-4">
           <a
@@ -98,7 +97,7 @@ export default function Header() {
               <span className="block font-display text-xl tracking-wide text-white md:text-2xl">
                 Sylvio Silva
               </span>
-              <span className="mt-0.5 block text-[0.65rem] font-semibold whitespace-nowrap uppercase tracking-[0.06em] text-ouro min-[400px]:tracking-[0.14em] sm:tracking-[0.2em] md:text-[0.6875rem]">
+              <span className="mt-0.5 block text-[0.65rem] font-semibold whitespace-nowrap uppercase tracking-[0.14em] text-ouro sm:tracking-[0.2em] md:text-[0.6875rem]">
                 Projeto Social
               </span>
             </span>
@@ -153,21 +152,21 @@ export default function Header() {
             >
               {doar[0]}
             </a>
-          <button
-            ref={menuBtnRef}
-            type="button"
-            className="grid size-11 place-items-center text-white transition-colors hover:text-ouro lg:hidden"
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? (
-              <X size={26} aria-hidden="true" />
-            ) : (
-              <Menu size={26} aria-hidden="true" />
-            )}
-          </button>
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className="grid size-11 place-items-center text-white transition-colors hover:text-ouro lg:hidden"
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label={open ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? (
+                <X size={26} aria-hidden="true" />
+              ) : (
+                <Menu size={26} aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
       </header>
@@ -186,9 +185,8 @@ export default function Header() {
                   href={href}
                   aria-current={ativo === href ? "location" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block py-4 font-display text-4xl tracking-wide transition-colors hover:text-ouro ${
-                    ativo === href ? "text-ouro" : "text-white"
-                  }`}
+                  className={`block py-4 font-display text-4xl tracking-wide transition-colors hover:text-ouro ${ativo === href ? "text-ouro" : "text-white"
+                    }`}
                 >
                   {label}
                 </a>
