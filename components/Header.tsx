@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/Instagram";
-import { contato, nav, site } from "@/lib/config";
+import { contato, doar, nav, site } from "@/lib/config";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -87,25 +87,25 @@ export default function Header() {
             : "bg-black/88 backdrop-blur-md"
         }`}
       >
-        <div className="wrap flex h-full items-center justify-between gap-4">
+        <div className="wrap flex h-full items-center justify-between gap-2 sm:gap-4">
           <a
             href="#inicio"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3"
+            className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           >
             <Logo size={42} alt="" eager />
             <span className="leading-none">
               <span className="block font-display text-xl tracking-wide text-white md:text-2xl">
                 Sylvio Silva
               </span>
-              <span className="mt-0.5 block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ouro md:text-[0.6875rem]">
+              <span className="mt-0.5 block text-[0.65rem] font-semibold whitespace-nowrap uppercase tracking-[0.06em] text-ouro min-[400px]:tracking-[0.14em] sm:tracking-[0.2em] md:text-[0.6875rem]">
                 Projeto Social
               </span>
             </span>
             <span className="sr-only"> — ir para o início</span>
           </a>
 
-          <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {nav.map(([label, href]) => (
               <a
                 key={href}
@@ -126,18 +126,34 @@ export default function Header() {
             ))}
           </nav>
 
-          <a
-            href={contato[1]}
-            aria-current={ativo === contato[1] ? "location" : undefined}
-            className="btn btn-ouro hidden min-h-10 px-5 py-2 text-sm lg:inline-flex"
-          >
-            Fale conosco
-          </a>
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <a
+              href={doar[1]}
+              className="btn btn-ouro min-h-10 px-4 py-2 text-xs xl:px-5 xl:text-sm"
+            >
+              {doar[0]}
+            </a>
+            <a
+              href={contato[1]}
+              aria-current={ativo === contato[1] ? "location" : undefined}
+              className="btn btn-linha min-h-10 px-4 py-2 text-xs xl:px-5 xl:text-sm"
+            >
+              Fale conosco
+            </a>
+          </div>
 
+          <div className="flex items-center gap-1 lg:hidden">
+            <a
+              href={doar[1]}
+              onClick={() => setOpen(false)}
+              className="btn btn-ouro min-h-9 px-3 py-1.5 text-xs whitespace-nowrap sm:min-h-10 sm:px-4"
+            >
+              {doar[0]}
+            </a>
           <button
             ref={menuBtnRef}
             type="button"
-            className="grid size-12 place-items-center text-white transition-colors hover:text-ouro lg:hidden"
+            className="grid size-11 place-items-center text-white transition-colors hover:text-ouro lg:hidden"
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -149,6 +165,7 @@ export default function Header() {
               <Menu size={26} aria-hidden="true" />
             )}
           </button>
+          </div>
         </div>
       </header>
 
@@ -178,9 +195,16 @@ export default function Header() {
 
           <div className="mt-8 space-y-4">
             <a
-              href={contato[1]}
+              href={doar[1]}
               onClick={() => setOpen(false)}
               className="btn btn-ouro w-full"
+            >
+              {doar[0]}
+            </a>
+            <a
+              href={contato[1]}
+              onClick={() => setOpen(false)}
+              className="btn btn-linha w-full"
             >
               Fale conosco
             </a>

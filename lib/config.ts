@@ -59,3 +59,13 @@ export const nav = [
 ] as const;
 
 export const contato = ["Contato", "#contato"] as const;
+export const doar = ["Doar agora", "#doar-pix"] as const;
+
+// Doações via Pix (sem valor fixo). O código Copia e Cola gera o QR Code em public/pix/qrcode-pix.png.
+export const pix = {
+  chave: "32566578000104",
+  beneficiario: "Projeto Social Sylvio Silva Brazilian Jiu-Jitsu",
+  banco: "Banco do Brasil",
+  copiaECola:
+    "00020126360014br.gov.bcb.pix0114325665780001045204000053039865802BR5920PROJETO SYLVIO SILVA6011SANTA LUZIA62070503***63042336",
+} as const;

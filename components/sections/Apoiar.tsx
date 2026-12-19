@@ -1,13 +1,14 @@
 import type { CSSProperties } from "react";
 import { HandCoins, HeartHandshake, Megaphone, Shirt } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
+import PixDoacao from "@/components/PixDoacao";
 import { apoioUrl, site } from "@/lib/config";
 
 const possibilidades = [
   {
     Icon: HandCoins,
     nome: "Contribuição financeira",
-    desc: "Entre em contato para conhecer as formas de contribuir com o projeto.",
+    desc: "Doe qualquer valor via Pix logo abaixo ou entre em contato para contribuir com o projeto.",
   },
   {
     Icon: Shirt,
@@ -29,7 +30,7 @@ const possibilidades = [
 export default function Apoiar() {
   return (
     <section id="apoiar" className="border-t border-white/10 bg-tinta">
-      <div className="secao wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="secao wrap grid items-start gap-10 pb-0 lg:grid-cols-12 lg:gap-14">
         <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
           <Eyebrow numero="05" data-reveal="fade-up">
             Como Apoiar
@@ -96,6 +97,9 @@ export default function Apoiar() {
             </li>
           ))}
         </ul>
+      </div>
+      <div className="wrap pb-[clamp(3.75rem,7.5vw,6.5rem)]">
+        <PixDoacao />
       </div>
     </section>
   );
