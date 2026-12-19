@@ -10,9 +10,7 @@ export type Parceiro = {
 export const site = {
   nome: "Projeto Social Sylvio Silva",
   responsavel: "Sylvio Silva",
-  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://sylvio-silva-bjj.vercel.app",
+  url: "https://www.projetosylviosilva.site",
   local: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
   localCurto: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
   endereco: {

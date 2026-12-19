@@ -4,7 +4,7 @@ import { site } from "@/lib/config";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: site.url,
+      url: `${site.url}/`,
       changeFrequency: "monthly",
       priority: 1,
     },

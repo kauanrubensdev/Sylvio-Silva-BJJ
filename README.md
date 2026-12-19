@@ -1,7 +1,7 @@
 # Projeto Social Sylvio Silva
 
 Site institucional em página única do **Projeto Social Sylvio Silva** (Brazilian Jiu-Jitsu — São Benedito, Santa Luzia — MG).
-Produção: https://sylvio-silva-bjj.vercel.app/
+Produção: https://www.projetosylviosilva.site/
 
 Stack: Next.js (App Router), React, Tailwind CSS 4, Oxlint e TypeScript.
 
@@ -42,7 +42,7 @@ Tudo é centralizado em [`lib/config.ts`](lib/config.ts). Campos vazios não ger
 - **`whatsapp`**: somente números com DDI e DDD (ex.: `"5531999999999"`). Quando preenchido, os botões de participar e apoiar passam a abrir o WhatsApp com mensagem pronta (`mensagensWhatsApp`). Enquanto vazio, o site direciona ao Instagram oficial.
 - **`instagram` / `instagramHandle`**: perfil oficial do projeto.
 - **`institucional`**: responsável, história, ano de fundação, faixa etária, horários, endereço, link do Google Maps, orientações de contribuição e parceiros. Preencha apenas com informações confirmadas pelo projeto.
-- **`site.url`**: usa `VERCEL_PROJECT_PRODUCTION_URL` quando disponível; ao adotar domínio próprio, altere o fallback em `lib/config.ts`.
+- **`site.url`**: URL pública oficial centralizada em `lib/config.ts` (`https://www.projetosylviosilva.site`).
 
 ### Fotografias e marca
 
@@ -58,9 +58,9 @@ Tudo é centralizado em [`lib/config.ts`](lib/config.ts). Campos vazios não ger
 
 ## Google Search Console
 
-1. Adicione a propriedade `https://sylvio-silva-bjj.vercel.app/` em [Search Console](https://search.google.com/search-console).
+1. Adicione a propriedade `https://www.projetosylviosilva.site/` em [Search Console](https://search.google.com/search-console).
 2. Conclua a verificação (DNS ou `metadata.verification.google` em `app/layout.tsx`).
-3. Envie `https://sylvio-silva-bjj.vercel.app/sitemap.xml` em **Sitemaps** e solicite indexação em **Inspeção de URL**.
+3. Envie `https://www.projetosylviosilva.site/sitemap.xml` em **Sitemaps** e solicite indexação em **Inspeção de URL**.
 
 ## Privacidade e direito de imagem
 
