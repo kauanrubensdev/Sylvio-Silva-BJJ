@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
@@ -78,17 +78,30 @@ export default function Gallery() {
       <div className="secao wrap">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <Eyebrow numero="04">Galeria</Eyebrow>
-            <h2 className="titulo mt-4">Nossa história em imagens.</h2>
+            <Eyebrow numero="04" data-reveal="fade-up">
+              Galeria
+            </Eyebrow>
+            <h2 className="titulo mt-4" data-reveal="text">
+              Nossa história em imagens.
+            </h2>
           </div>
-          <p className="text-sm text-nevoa">Toque em uma foto para ampliar.</p>
+          <p className="text-sm text-nevoa" data-reveal="fade-up">
+            Toque em uma foto para ampliar.
+          </p>
         </div>
 
         <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           {galeria.map((f, n) => {
             const layout = layoutGrades[n] ?? fallbackLayout;
             return (
-              <li key={`${f.categoria}-${n}`} className={layout.item}>
+              <li
+                key={`${f.categoria}-${n}`}
+                data-reveal="image"
+                style={
+                  { "--reveal-delay": `${(n % 3) * 80}ms` } as CSSProperties
+                }
+                className={layout.item}
+              >
                 <button
                   type="button"
                   onClick={() => abrir(n)}
@@ -124,7 +137,10 @@ export default function Gallery() {
           })}
         </ul>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+        <div
+          data-reveal="fade-up"
+          className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6"
+        >
           <div className="flex items-center gap-3">
             <Logo size={40} alt="" />
             <p className="font-display text-3xl leading-none tracking-wide text-ouro sm:text-4xl">

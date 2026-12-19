@@ -12,6 +12,7 @@
 
 :root {
   --header-h: 4rem;
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 768px) {
@@ -177,21 +178,72 @@ html:has(dialog[open]) {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .revela {
-      animation: revela both ease-out;
-      animation-timeline: view();
-      animation-range: entry 0% entry 25%;
-    }
-  }
+/* Animações progressivas acionadas pela rolagem (ativas apenas quando JS define data-reveal-ready) */
+html[data-reveal-ready="true"] [data-reveal="text"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(0, 1.15rem, 0);
+  clip-path: inset(-15% -5% 100% -5%);
+}
 
-  @keyframes revela {
-    from {
-      opacity: 0;
-      translate: 0 1rem;
-    }
-  }
+html[data-reveal-ready="true"] [data-reveal="text"]:not([data-reveal-done="true"]) {
+  transition:
+    opacity 600ms var(--ease-reveal) var(--reveal-delay, 0ms),
+    transform 650ms var(--ease-reveal) var(--reveal-delay, 0ms),
+    clip-path 650ms var(--ease-reveal) var(--reveal-delay, 0ms);
+  will-change: transform, opacity, clip-path;
+}
+
+html[data-reveal-ready="true"] [data-reveal="text"][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(-15% -5% -15% -5%);
+}
+
+html[data-reveal-ready="true"] [data-reveal="fade-up"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+html[data-reveal-ready="true"] [data-reveal="fade-up"]:not([data-reveal-done="true"]) {
+  transition:
+    opacity 580ms var(--ease-reveal) var(--reveal-delay, 0ms),
+    transform 580ms var(--ease-reveal) var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+html[data-reveal-ready="true"] [data-reveal="fade-up"][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html[data-reveal-ready="true"] [data-reveal="image"]:not([data-revealed="true"]) {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0.35;
+}
+
+html[data-reveal-ready="true"] [data-reveal="image"]:not([data-revealed="true"]) img {
+  transform: scale(1.06);
+}
+
+html[data-reveal-ready="true"] [data-reveal="image"]:not([data-reveal-done="true"]) {
+  transition:
+    clip-path 720ms var(--ease-reveal) var(--reveal-delay, 0ms),
+    opacity 550ms var(--ease-reveal) var(--reveal-delay, 0ms);
+  will-change: clip-path, opacity;
+}
+
+html[data-reveal-ready="true"] [data-reveal="image"]:not([data-reveal-done="true"]) img {
+  transition: transform 750ms var(--ease-reveal) var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+html[data-reveal-ready="true"] [data-reveal="image"][data-revealed="true"] {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+}
+
+html[data-reveal-ready="true"] [data-reveal="image"][data-revealed="true"]:not([data-reveal-done="true"]) img {
+  transform: scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,6 +253,14 @@ html:has(dialog[open]) {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  [data-reveal],
+  [data-reveal] img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
   }
 
   .hero-marquee {

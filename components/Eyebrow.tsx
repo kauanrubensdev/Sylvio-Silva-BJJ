@@ -5,6 +5,7 @@ type EyebrowProps = {
   children: ReactNode;
   escuro?: boolean;
   className?: string;
+  "data-reveal"?: "fade-up" | "text";
 };
 
 export default function Eyebrow({
@@ -12,9 +13,11 @@ export default function Eyebrow({
   children,
   escuro = false,
   className = "",
+  "data-reveal": dataReveal,
 }: EyebrowProps) {
   return (
     <p
+      data-reveal={dataReveal}
       className={`eyebrow ${escuro ? "eyebrow-escuro" : ""} ${className}`.trim()}
     >
       {numero ? `${numero} · ` : ""}

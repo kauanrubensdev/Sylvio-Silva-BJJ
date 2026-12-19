@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import ScrollReveal from "@/components/ScrollReveal";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/sections/Hero";
 import Sobre from "@/components/sections/Sobre";
@@ -14,6 +15,7 @@ export default function Page() {
   return (
     <>
       <Header />
+      <ScrollReveal />
       <main id="conteudo" tabIndex={-1}>
         <Hero />
         <Sobre />

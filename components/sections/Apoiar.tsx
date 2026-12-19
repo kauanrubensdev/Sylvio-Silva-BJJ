@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { HandCoins, HeartHandshake, Megaphone, Shirt } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
 import { apoioUrl, site } from "@/lib/config";
@@ -29,10 +30,14 @@ export default function Apoiar() {
   return (
     <section id="apoiar" className="border-t border-white/10 bg-tinta">
       <div className="secao wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-        <div className="revela lg:col-span-5">
-          <Eyebrow numero="05">Como Apoiar</Eyebrow>
-          <h2 className="titulo mt-4">Faça parte dessa transformação.</h2>
-          <p className="texto mt-5">
+        <div className="lg:col-span-5">
+          <Eyebrow numero="05" data-reveal="fade-up">
+            Como Apoiar
+          </Eyebrow>
+          <h2 className="titulo mt-4" data-reveal="text">
+            Faça parte dessa transformação.
+          </h2>
+          <p className="texto mt-5" data-reveal="fade-up">
             Um projeto social cresce quando pessoas acreditam no mesmo
             propósito. Cada apoio fortalece as aulas e amplia o alcance do nosso
             trabalho com os alunos.
@@ -41,6 +46,8 @@ export default function Apoiar() {
             href={apoioUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-reveal="fade-up"
+            style={{ "--reveal-delay": "100ms" } as CSSProperties}
             className="btn btn-ouro mt-7"
           >
             Quero apoiar o projeto
@@ -49,18 +56,27 @@ export default function Apoiar() {
               (abre em nova aba: {site.whatsapp ? "WhatsApp" : "Instagram"})
             </span>
           </a>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-nevoa">
+          <p
+            className="mt-4 max-w-sm text-sm leading-relaxed text-nevoa"
+            data-reveal="fade-up"
+            style={{ "--reveal-delay": "160ms" } as CSSProperties}
+          >
             {site.whatsapp
               ? `Atendimento direto pelo WhatsApp oficial ou pelo Instagram ${site.instagramHandle}.`
               : `Enquanto não há WhatsApp cadastrado, o contato é feito pelo Instagram oficial ${site.instagramHandle}.`}
           </p>
         </div>
 
-        <ul className="divide-y divide-white/15 border-y border-white/15 lg:col-span-7">
-          {possibilidades.map(({ Icon, nome, desc }) => (
+        <ul
+          data-reveal-stagger
+          className="divide-y divide-white/15 border-y border-white/15 lg:col-span-7"
+        >
+          {possibilidades.map(({ Icon, nome, desc }, index) => (
             <li
               key={nome}
-              className="revela grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6"
+              data-reveal="fade-up"
+              style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
+              className="grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6"
             >
               <span className="mt-1 grid size-11 shrink-0 place-items-center border border-ouro/40 bg-ouro/10 text-ouro">
                 <Icon size={20} aria-hidden="true" />

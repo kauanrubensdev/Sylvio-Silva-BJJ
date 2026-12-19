@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Handshake, Sprout, Target, Users } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
 
@@ -29,23 +30,32 @@ export default function Missao() {
     <section id="missao" className="bg-white text-black">
       <div className="secao wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
-          <Eyebrow numero="02" escuro>
+          <Eyebrow numero="02" escuro data-reveal="fade-up">
             Nossa Missão
           </Eyebrow>
-          <h2 className="titulo mt-4">
+          <h2 className="titulo mt-4" data-reveal="text">
             Formando pessoas. Construindo futuros.
           </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-700 md:text-lg">
+          <p
+            className="mt-5 max-w-md text-base leading-relaxed text-neutral-700 md:text-lg"
+            data-reveal="fade-up"
+            style={{ "--reveal-delay": "80ms" } as CSSProperties}
+          >
             Os quatro pilares que orientam cada treino e fortalecem o caráter
             dos nossos alunos dentro e fora do tatame.
           </p>
         </div>
 
-        <ul className="divide-y divide-black/15 border-y-2 border-black lg:col-span-7">
-          {pilares.map(({ Icon, nome, desc }) => (
+        <ul
+          data-reveal-stagger
+          className="divide-y divide-black/15 border-y-2 border-black lg:col-span-7"
+        >
+          {pilares.map(({ Icon, nome, desc }, index) => (
             <li
               key={nome}
-              className="revela grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6 sm:py-7"
+              data-reveal="fade-up"
+              style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
+              className="grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6 sm:py-7"
             >
               <span className="mt-0.5 grid size-12 shrink-0 place-items-center border border-black/15 bg-ouro/25 text-black">
                 <Icon size={22} aria-hidden="true" />
