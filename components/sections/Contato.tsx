@@ -36,20 +36,22 @@ export default function Contato() {
         >
           <div className="bg-black/40 p-6">
             <h3 className="font-display text-2xl tracking-wide text-ouro">
-              Quero participar do projeto
+              Como participar
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-nevoa">
-              Para pais, responsáveis e crianças ou adolescentes que desejam
-              conhecer a iniciativa no São Benedito.
+              Para pais, responsáveis, crianças e adolescentes que desejam
+              conhecer o projeto e receber orientações sobre como participar
+              das aulas no bairro São Benedito.
             </p>
           </div>
           <div className="bg-black/40 p-6">
             <h3 className="font-display text-2xl tracking-wide text-ouro">
-              Quero apoiar o projeto
+              Como apoiar
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-nevoa">
-              Para doadores de kimonos, patrocinadores e voluntários que
-              acreditam na inclusão social pelo Jiu-Jitsu.
+              Para pessoas, empresas, doadores de kimonos e voluntários que
+              desejam contribuir com equipamentos, patrocínio ou apoio às
+              atividades do projeto.
             </p>
           </div>
         </div>

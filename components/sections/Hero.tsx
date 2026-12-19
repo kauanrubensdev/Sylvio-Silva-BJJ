@@ -18,7 +18,7 @@ function MarqueeGrupo({
   return (
     <span
       aria-hidden={itensOcultos || undefined}
-      className="flex shrink-0 items-center"
+      className="flex shrink-0 items-center whitespace-nowrap"
     >
       {valores.map((item) => (
         <span key={item} className="inline-flex items-center">
@@ -143,11 +143,12 @@ export default function Hero() {
       </div>
 
       {/* Faixa Dourada Inferior — parte da primeira dobra */}
-      <div
+      <section
         aria-label="Valores do projeto"
         className="relative z-20 flex h-11 shrink-0 items-center overflow-hidden border-t-2 border-black/15 bg-ouro text-black shadow-[0_-8px_24px_rgba(0,0,0,0.45)] sm:h-12 md:h-[56px]"
       >
-        <div className="hero-marquee">
+        <p className="sr-only">Valores do projeto: {valores.join(", ")}.</p>
+        <div aria-hidden="true" className="hero-marquee">
           <div className="flex shrink-0 items-center">
             <MarqueeGrupo />
             <span className="hero-marquee-dup flex shrink-0 items-center">
@@ -162,7 +163,7 @@ export default function Hero() {
             <MarqueeGrupo itensOcultos />
           </div>
         </div>
-      </div>
+      </section>
     </section>
   );
 }

@@ -28,7 +28,7 @@ const pilares = [
 export default function Missao() {
   return (
     <section id="missao" className="bg-white text-black">
-      <div className="secao wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="secao wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
           <Eyebrow numero="02" escuro data-reveal="fade-up">
             Nossa Missão

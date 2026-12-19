@@ -3,9 +3,10 @@ import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/Instagram";
 import { contato, nav, site } from "@/lib/config";
 
-const ANO_ATUAL = new Date().getFullYear();
+const obterAnoAtual = () => new Date().getFullYear();
 
 export default function Footer() {
+  const anoAtual = obterAnoAtual();
   return (
     <footer className="bg-black">
       <div aria-hidden="true" className="faixa" />
@@ -59,7 +60,7 @@ export default function Footer() {
           </div>
 
           <p>
-            © {ANO_ATUAL} {site.nome}. Todos os direitos reservados.
+            © {anoAtual} {site.nome}. Todos os direitos reservados.
           </p>
         </div>
       </div>

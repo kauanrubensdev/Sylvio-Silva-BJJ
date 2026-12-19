@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 
 const REVEAL_CLEANUP_BUFFER_MS = 980;
-const EXIT_BUFFER_PX = 40;
 
 function parseDelayMs(el: HTMLElement): number {
   const raw = el.style.getPropertyValue("--reveal-delay").trim();
@@ -12,15 +11,9 @@ function parseDelayMs(el: HTMLElement): number {
 
 function shouldEnter(el: HTMLElement, vh: number): boolean {
   const rect = el.getBoundingClientRect();
-  const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-  if (visible <= 0) return false;
-  const required = Math.min(rect.height * 0.15, vh * 0.15);
-  return visible >= required;
-}
-
-function shouldReset(el: HTMLElement, vh: number): boolean {
-  const rect = el.getBoundingClientRect();
-  return rect.bottom < -EXIT_BUFFER_PX || rect.top > vh + EXIT_BUFFER_PX;
+  const noFimDaPagina =
+    window.scrollY + vh >= document.documentElement.scrollHeight - 24;
+  return rect.top <= vh * 0.94 || noFimDaPagina;
 }
 
 export default function ScrollReveal() {
@@ -69,19 +62,6 @@ export default function ScrollReveal() {
       timers.set(el, timer);
     };
 
-    const resetElement = (el: HTMLElement) => {
-      if (el.dataset.revealed !== "true") return;
-
-      const prevTimer = timers.get(el);
-      if (prevTimer !== undefined) {
-        window.clearTimeout(prevTimer);
-        timers.delete(el);
-      }
-
-      delete el.dataset.revealed;
-      delete el.dataset.revealDone;
-    };
-
     const revealTarget = (target: HTMLElement) => {
       if (target.hasAttribute("data-reveal-stagger")) {
         target
@@ -89,16 +69,6 @@ export default function ScrollReveal() {
           .forEach(revealElement);
       } else {
         revealElement(target);
-      }
-    };
-
-    const resetTarget = (target: HTMLElement) => {
-      if (target.hasAttribute("data-reveal-stagger")) {
-        target
-          .querySelectorAll<HTMLElement>("[data-reveal]")
-          .forEach(resetElement);
-      } else {
-        resetElement(target);
       }
     };
 
@@ -128,8 +98,6 @@ export default function ScrollReveal() {
       for (const target of trackedTargets) {
         if (shouldEnter(target, vh)) {
           revealTarget(target);
-        } else if (shouldReset(target, vh)) {
-          resetTarget(target);
         }
       }
       updateParallax(vh);
@@ -187,3 +155,4 @@ export default function ScrollReveal() {
 
   return null;
 }
+

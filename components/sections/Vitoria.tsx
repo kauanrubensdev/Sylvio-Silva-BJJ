@@ -6,13 +6,13 @@ import { fotos } from "@/lib/fotos";
 export default function Vitoria() {
   return (
     <section className="overflow-hidden bg-ouro text-black">
-      <div className="secao wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="secao wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:order-2 lg:col-span-5">
           <Eyebrow numero="03" escuro data-reveal="fade-up">
             Propósito
           </Eyebrow>
           <h2
-            className="mt-4 font-display text-balance text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.94]"
+            className="titulo mt-4"
             data-reveal="text"
           >
             A maior vitória acontece fora do pódio.

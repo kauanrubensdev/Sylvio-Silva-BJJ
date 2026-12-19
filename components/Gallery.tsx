@@ -38,6 +38,7 @@ const fallbackLayout = {
 export default function Gallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [indice, setIndice] = useState(0);
   const [aberto, setAberto] = useState(false);
 
@@ -57,6 +58,10 @@ export default function Gallery() {
   const passo = (delta: number) => {
     setIndice((prev) => (prev + delta + total) % total);
   };
+
+  useEffect(() => {
+    if (aberto) closeBtnRef.current?.focus();
+  }, [aberto]);
 
   useEffect(() => {
     if (!aberto) return;
@@ -86,7 +91,7 @@ export default function Gallery() {
             </h2>
           </div>
           <p className="text-sm text-nevoa" data-reveal="fade-up">
-            Toque em uma foto para ampliar.
+            Selecione uma foto para ampliar.
           </p>
         </div>
 
@@ -120,10 +125,7 @@ export default function Gallery() {
                     <span className="bg-ouro px-3 py-1 text-xs font-bold uppercase tracking-wider text-black">
                       {f.categoria}
                     </span>
-                    <span className="sr-only">
-                      {" "}
-                      — {f.alt}. Clique para ampliar.
-                    </span>
+                    <span className="sr-only"> — ampliar fotografia</span>
                     <span
                       aria-hidden="true"
                       className="grid size-9 place-items-center bg-black/75 text-white"
@@ -188,6 +190,7 @@ export default function Gallery() {
                   {String(total).padStart(2, "0")}
                 </span>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={fechar}
                   aria-label="Fechar"

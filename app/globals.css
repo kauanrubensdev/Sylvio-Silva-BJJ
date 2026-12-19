@@ -162,6 +162,8 @@ html:has(dialog[open]) {
     display: flex;
     width: max-content;
     animation: hero-marquee 26s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
   }
 
   .hero-marquee:hover {
@@ -171,10 +173,10 @@ html:has(dialog[open]) {
 
 @keyframes hero-marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

@@ -59,7 +59,7 @@ const catalogo = {
     ampliada: competicaoPodio,
     alt: "Alunos do projeto com medalhas no pódio de uma competição de Jiu-Jitsu",
     categoria: "Competições",
-    posicao: "50% 50%",
+    posicao: "50% 56%",
   },
 } satisfies Record<string, Foto>;
 

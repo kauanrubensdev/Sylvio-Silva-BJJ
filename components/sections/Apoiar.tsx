@@ -30,7 +30,7 @@ export default function Apoiar() {
   return (
     <section id="apoiar" className="border-t border-white/10 bg-tinta">
       <div className="secao wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-5">
+        <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
           <Eyebrow numero="05" data-reveal="fade-up">
             Como Apoiar
           </Eyebrow>
@@ -67,7 +67,7 @@ export default function Apoiar() {
           >
             {site.whatsapp
               ? `Atendimento direto pelo WhatsApp oficial ou pelo Instagram ${site.instagramHandle}.`
-              : `Enquanto não há WhatsApp cadastrado, o contato é feito pelo Instagram oficial ${site.instagramHandle}.`}
+              : `Entre em contato pelo nosso Instagram oficial: ${site.instagramHandle}.`}
           </p>
         </div>
 
@@ -80,16 +80,16 @@ export default function Apoiar() {
               key={nome}
               data-reveal="stagger"
               style={{ "--reveal-delay": `${index * 120}ms` } as CSSProperties}
-              className="grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6"
+              className="grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:gap-6 sm:py-7"
             >
-              <span className="mt-1 grid size-11 shrink-0 place-items-center border border-ouro/40 bg-ouro/10 text-ouro">
-                <Icon size={20} aria-hidden="true" />
+              <span className="mt-0.5 grid size-12 shrink-0 place-items-center border border-ouro/40 bg-ouro/10 text-ouro">
+                <Icon size={22} aria-hidden="true" />
               </span>
               <div>
-                <h3 className="font-display text-3xl leading-none text-white sm:text-[2rem]">
+                <h3 className="font-display text-3xl leading-none text-white sm:text-4xl">
                   {nome}
                 </h3>
-                <p className="mt-2 text-base leading-relaxed text-nevoa">
+                <p className="mt-2 text-base leading-relaxed text-nevoa sm:text-lg">
                   {desc}
                 </p>
               </div>

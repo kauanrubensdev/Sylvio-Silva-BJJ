@@ -128,6 +128,7 @@ export default function Header() {
 
           <a
             href={contato[1]}
+            aria-current={ativo === contato[1] ? "location" : undefined}
             className="btn btn-ouro hidden min-h-10 px-5 py-2 text-sm lg:inline-flex"
           >
             Fale conosco
