@@ -9,27 +9,39 @@ export type Parceiro = {
 
 export const site = {
   nome: "Projeto Social Sylvio Silva",
+  responsavel: "Sylvio Silva",
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://sylvio-silva-bjj.vercel.app",
-  local: "São Benedito — Santa Luzia, Minas Gerais",
-  localCurto: "São Benedito — Santa Luzia, MG",
+  local: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
+  localCurto: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
+  endereco: {
+    logradouro: "Rua do Divino, 740",
+    bairro: "São Benedito",
+    cidade: "Santa Luzia",
+    estado: "MG",
+    completo: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
+    googleMaps:
+      "https://www.google.com/maps/search/?api=1&query=Rua+do+Divino%2C+740+-+S%C3%A3o+Benedito%2C+Santa+Luzia+-+MG",
+  },
   instagram: "https://www.instagram.com/projetosylviosilva/",
   instagramHandle: "@projetosylviosilva",
-  whatsapp: "", // só números, com DDI e DDD; vazio direciona para o Instagram oficial
+  whatsapp: "5531988546374", // só números, com DDI e DDD
+  whatsappFormatado: "(31) 98854-6374",
 
   // Informações institucionais opcionais para futuras atualizações (deixe vazio enquanto não confirmadas).
   institucional: {
     responsavel: {
-      nome: "",
+      nome: "Sylvio Silva",
       bio: "",
     },
     historia: "",
     anoFundacao: "",
-    faixaEtaria: "",
-    horarios: "",
-    endereco: "",
-    googleMaps: "",
+    faixaEtaria: "5 a 16 anos",
+    horarios: "Terças e quintas-feiras, 18h às 21h",
+    endereco: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
+    googleMaps:
+      "https://www.google.com/maps/search/?api=1&query=Rua+do+Divino%2C+740+-+S%C3%A3o+Benedito%2C+Santa+Luzia+-+MG",
     contribuicao: "",
     parceiros: [] as Parceiro[],
   },
@@ -37,10 +49,28 @@ export const site = {
 
 export const mensagensWhatsApp = {
   participar:
-    "Olá! Gostaria de conhecer o Projeto Social Sylvio Silva e saber mais sobre como participar das aulas de Jiu-Jitsu.",
+    "Olá, professor Sylvio! Conheci o projeto pelo site e gostaria de saber mais sobre as aulas de Jiu-Jitsu.",
   apoiar:
-    "Olá! Gostaria de saber como posso apoiar o Projeto Social Sylvio Silva.",
+    "Olá, professor Sylvio! Conheci o projeto pelo site e gostaria de saber como posso apoiar o Projeto Social Sylvio Silva.",
 } as const;
+
+export const turmas = [
+  {
+    nome: "Turma Kids",
+    faixaEtaria: "5 a 9 anos",
+    dias: "Terças e quintas-feiras",
+    horario: "18h às 19h30",
+  },
+  {
+    nome: "Turma Juvenil",
+    faixaEtaria: "10 a 16 anos",
+    dias: "Terças e quintas-feiras",
+    horario: "19h30 às 21h",
+  },
+] as const;
+
+export const requisitoParticipacao =
+  "Estar com o Cadastro Único (CadÚnico) atualizado.";
 
 export function whatsappUrl(mensagem: string): string {
   if (!site.whatsapp) return site.instagram;
@@ -54,6 +84,7 @@ export const nav = [
   ["Início", "#inicio"],
   ["O Projeto", "#projeto"],
   ["Nossa Missão", "#missao"],
+  ["Turmas e horários", "#turmas"],
   ["Galeria", "#galeria"],
   ["Como Apoiar", "#apoiar"],
 ] as const;

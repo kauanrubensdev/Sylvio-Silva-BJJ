@@ -5,6 +5,7 @@ import Hero from "@/components/sections/Hero";
 import Sobre from "@/components/sections/Sobre";
 import Missao from "@/components/sections/Missao";
 import Vitoria from "@/components/sections/Vitoria";
+import Turmas from "@/components/sections/Turmas";
 import Apoiar from "@/components/sections/Apoiar";
 import Contato from "@/components/sections/Contato";
 import Footer from "@/components/sections/Footer";
@@ -21,6 +22,7 @@ export default function Page() {
         <Sobre />
         <Missao />
         <Vitoria />
+        <Turmas />
         <Gallery />
         <Apoiar />
         <Contato />

@@ -3,7 +3,7 @@ import { MapPin, MessageCircle } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
 import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/Instagram";
-import { apoioUrl, participarUrl, site } from "@/lib/config";
+import { participarUrl, site } from "@/lib/config";
 
 export default function Contato() {
   return (
@@ -14,7 +14,7 @@ export default function Contato() {
           alt="Logo do Projeto Social Sylvio Silva"
           className="mb-6"
         />
-        <Eyebrow numero="06" data-reveal="fade-up">
+        <Eyebrow numero="07" data-reveal="fade-up">
           Contato
         </Eyebrow>
         <h2 className="titulo mt-4" data-reveal="text">
@@ -57,9 +57,13 @@ export default function Contato() {
         </div>
 
         <p className="mt-7 font-semibold text-white">{site.nome}</p>
-        <p className="mt-1.5 flex items-center justify-center gap-2 text-sm text-nevoa sm:text-base">
+        <p className="mt-1 text-sm text-nevoa">
+          Professor responsável: {site.responsavel} · WhatsApp{" "}
+          {site.whatsappFormatado}
+        </p>
+        <p className="mt-2 flex items-center justify-center gap-2 text-sm text-nevoa sm:text-base">
           <MapPin size={18} className="shrink-0 text-ouro" aria-hidden="true" />
-          <span>{site.local}</span>
+          <span>{site.endereco.completo}</span>
         </p>
 
         <div
@@ -67,47 +71,33 @@ export default function Contato() {
           style={{ "--reveal-delay": "210ms" } as CSSProperties}
           className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
         >
-          {site.whatsapp ? (
-            <>
-              <a
-                href={participarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ouro min-h-13 px-7"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>Participar pelo WhatsApp</span>
-              </a>
-              <a
-                href={apoioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-linha min-h-13 px-7"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>Apoiar pelo WhatsApp</span>
-              </a>
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-linha min-h-13 px-7"
-              >
-                <InstagramIcon size={18} />
-                <span>{site.instagramHandle}</span>
-              </a>
-            </>
-          ) : (
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ouro min-h-13 px-7"
-            >
-              <InstagramIcon size={20} />
-              <span>Falar pelo Instagram · {site.instagramHandle}</span>
-            </a>
-          )}
+          <a
+            href={participarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ouro min-h-13 px-7"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>Falar no WhatsApp</span>
+          </a>
+          <a
+            href={site.endereco.googleMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-linha min-h-13 px-7"
+          >
+            <MapPin size={18} aria-hidden="true" />
+            <span>Como chegar</span>
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-linha min-h-13 px-7"
+          >
+            <InstagramIcon size={18} />
+            <span>{site.instagramHandle}</span>
+          </a>
         </div>
       </div>
     </section>

@@ -83,7 +83,7 @@ export default function Gallery() {
       <div className="secao wrap">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <Eyebrow numero="04" data-reveal="fade-up">
+            <Eyebrow numero="05" data-reveal="fade-up">
               Galeria
             </Eyebrow>
             <h2 className="titulo mt-4" data-reveal="text">

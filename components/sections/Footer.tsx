@@ -1,7 +1,7 @@
-import { MapPin } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import Logo from "@/components/Logo";
 import InstagramIcon from "@/components/icons/Instagram";
-import { contato, nav, site } from "@/lib/config";
+import { contato, nav, participarUrl, site } from "@/lib/config";
 
 const obterAnoAtual = () => new Date().getFullYear();
 
@@ -41,6 +41,19 @@ export default function Footer() {
         <div className="mt-6 flex flex-col justify-between gap-3 text-sm text-nevoa md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
+              href={participarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-white/90 transition-colors hover:text-ouro"
+            >
+              <MessageCircle
+                size={16}
+                className="shrink-0 text-ouro"
+                aria-hidden="true"
+              />
+              <span>WhatsApp {site.whatsappFormatado}</span>
+            </a>
+            <a
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -49,14 +62,19 @@ export default function Footer() {
               <InstagramIcon size={16} />
               <span>{site.instagramHandle}</span>
             </a>
-            <span className="inline-flex items-center gap-1.5">
+            <a
+              href={site.endereco.googleMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-ouro"
+            >
               <MapPin
                 size={15}
                 className="shrink-0 text-ouro"
                 aria-hidden="true"
               />
-              <span>{site.localCurto}</span>
-            </span>
+              <span>{site.endereco.completo}</span>
+            </a>
           </div>
 
           <p>

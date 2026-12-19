@@ -32,7 +32,7 @@ export default function Apoiar() {
     <section id="apoiar" className="border-t border-white/10 bg-tinta">
       <div className="secao wrap grid items-start gap-10 pb-0 lg:grid-cols-12 lg:gap-14">
         <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
-          <Eyebrow numero="05" data-reveal="fade-up">
+          <Eyebrow numero="06" data-reveal="fade-up">
             Como Apoiar
           </Eyebrow>
           <h2 className="titulo mt-4" data-reveal="text">
@@ -66,9 +66,8 @@ export default function Apoiar() {
             data-reveal="fade-up"
             style={{ "--reveal-delay": "240ms" } as CSSProperties}
           >
-            {site.whatsapp
-              ? `Atendimento direto pelo WhatsApp oficial ou pelo Instagram ${site.instagramHandle}.`
-              : `Entre em contato pelo nosso Instagram oficial: ${site.instagramHandle}.`}
+            Atendimento direto pelo WhatsApp {site.whatsappFormatado} ou pelo
+            Instagram {site.instagramHandle}.
           </p>
         </div>
 

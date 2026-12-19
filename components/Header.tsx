@@ -105,13 +105,16 @@ export default function Header() {
             <span className="sr-only"> — ir para o início</span>
           </a>
 
-          <nav aria-label="Principal" className="hidden items-center gap-5 lg:flex xl:gap-7">
+          <nav
+            aria-label="Principal"
+            className="hidden items-center gap-3.5 lg:flex xl:gap-6"
+          >
             {nav.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
                 aria-current={ativo === href ? "location" : undefined}
-                className={`relative py-2 text-sm font-medium tracking-wide transition-colors hover:text-ouro ${
+                className={`relative whitespace-nowrap py-2 text-[0.8125rem] font-medium tracking-wide transition-colors hover:text-ouro xl:text-sm ${
                   ativo === href ? "text-ouro" : "text-white/90"
                 }`}
               >
@@ -126,17 +129,17 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
             <a
               href={doar[1]}
-              className="btn btn-ouro min-h-10 px-4 py-2 text-xs xl:px-5 xl:text-sm"
+              className="btn btn-ouro min-h-10 whitespace-nowrap px-3.5 py-2 text-xs xl:px-5 xl:text-sm"
             >
               {doar[0]}
             </a>
             <a
               href={contato[1]}
               aria-current={ativo === contato[1] ? "location" : undefined}
-              className="btn btn-linha min-h-10 px-4 py-2 text-xs xl:px-5 xl:text-sm"
+              className="btn btn-linha min-h-10 whitespace-nowrap px-3.5 py-2 text-xs xl:px-5 xl:text-sm"
             >
               Fale conosco
             </a>
