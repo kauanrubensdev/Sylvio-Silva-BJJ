@@ -97,7 +97,7 @@ export default function Apoiar() {
           ))}
         </ul>
       </div>
-      <div className="wrap pb-[clamp(3.75rem,7.5vw,6.5rem)]">
+      <div className="wrap pb-[clamp(3rem,5.5vw,4.75rem)]">
         <PixDoacao />
       </div>
     </section>

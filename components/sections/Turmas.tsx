@@ -3,6 +3,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  MapPin,
   MessageCircle,
   Users,
 } from "lucide-react";
@@ -38,7 +39,7 @@ export default function Turmas() {
 
         <ul
           data-reveal-stagger
-          className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12"
+          className="mt-8 grid gap-6 md:grid-cols-2 lg:mt-10"
         >
           {turmas.map((turma, index) => (
             <li
@@ -100,7 +101,7 @@ export default function Turmas() {
 
         <div
           data-reveal="fade-up"
-          className="mt-8 flex flex-col justify-between gap-6 border border-ouro/30 bg-black/70 p-6 sm:flex-row sm:items-center sm:p-7"
+          className="mt-6 flex flex-col justify-between gap-6 border border-ouro/30 bg-black/70 p-6 sm:flex-row sm:items-center sm:p-7"
         >
           <div className="flex items-start gap-3.5">
             <CheckCircle2
@@ -129,6 +130,24 @@ export default function Turmas() {
             <span className="sr-only"> (abre em nova aba: WhatsApp)</span>
           </a>
         </div>
+
+        <p
+          data-reveal="fade-up"
+          className="mt-5 flex flex-wrap items-center gap-2 text-sm text-nevoa"
+        >
+          <MapPin size={16} className="shrink-0 text-ouro" aria-hidden="true" />
+          <span>
+            Local das aulas:{" "}
+            <a
+              href={site.endereco.googleMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/90 underline decoration-white/30 underline-offset-4 transition-colors hover:text-ouro hover:decoration-ouro"
+            >
+              {site.endereco.completo}
+            </a>
+          </span>
+        </p>
       </div>
     </section>
   );

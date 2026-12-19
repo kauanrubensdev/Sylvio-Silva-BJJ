@@ -72,6 +72,19 @@ export default function ScrollReveal() {
       }
     };
 
+    const revealByHash = (hash: string) => {
+      if (!hash || hash.length < 2) return;
+      const id = decodeURIComponent(hash.slice(1));
+      const destino = document.getElementById(id);
+      if (!destino) return;
+      if (destino.hasAttribute("data-reveal")) {
+        revealElement(destino);
+      }
+      destino
+        .querySelectorAll<HTMLElement>("[data-reveal]")
+        .forEach(revealElement);
+    };
+
     const updateParallax = (vh: number) => {
       if (parallaxEls.length === 0) return;
       const maxShift = window.innerWidth >= 1024 ? 22 : 12;
@@ -104,6 +117,9 @@ export default function ScrollReveal() {
     };
 
     // Estado inicial antes de ativar os estados ocultos (sem flash em links diretos)
+    if (window.location.hash) {
+      revealByHash(window.location.hash);
+    }
     const initialVh = window.innerHeight;
     for (const target of trackedTargets) {
       if (shouldEnter(target, initialVh)) {
@@ -123,6 +139,22 @@ export default function ScrollReveal() {
       });
     };
 
+    const onHashChange = () => {
+      revealByHash(window.location.hash);
+      scheduleUpdate();
+    };
+
+    const onAnchorClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (href) {
+        revealByHash(href);
+      }
+    };
+
     const observer = new IntersectionObserver(
       () => {
         scheduleUpdate();
@@ -138,11 +170,17 @@ export default function ScrollReveal() {
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("load", scheduleUpdate);
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onAnchorClick);
 
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("load", scheduleUpdate);
+      window.removeEventListener("hashchange", onHashChange);
+      document.removeEventListener("click", onAnchorClick);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }

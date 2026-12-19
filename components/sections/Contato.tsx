@@ -12,7 +12,7 @@ export default function Contato() {
         <Logo
           size={96}
           alt="Logo do Projeto Social Sylvio Silva"
-          className="mb-6"
+          className="mb-5"
         />
         <Eyebrow numero="07" data-reveal="fade-up">
           Contato
@@ -29,34 +29,7 @@ export default function Contato() {
           nossa missão? Entre em contato com nossa equipe.
         </p>
 
-        <div
-          data-reveal="fade-up"
-          style={{ "--reveal-delay": "150ms" } as CSSProperties}
-          className="mt-8 grid w-full max-w-3xl gap-px border border-white/15 bg-white/15 text-left sm:grid-cols-2"
-        >
-          <div className="bg-black/40 p-6">
-            <h3 className="font-display text-2xl tracking-wide text-ouro">
-              Como participar
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-nevoa">
-              Para pais, responsáveis, crianças e adolescentes que desejam
-              conhecer o projeto e receber orientações sobre como participar
-              das aulas no bairro São Benedito.
-            </p>
-          </div>
-          <div className="bg-black/40 p-6">
-            <h3 className="font-display text-2xl tracking-wide text-ouro">
-              Como apoiar
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-nevoa">
-              Para pessoas, empresas, doadores de kimonos e voluntários que
-              desejam contribuir com equipamentos, patrocínio ou apoio às
-              atividades do projeto.
-            </p>
-          </div>
-        </div>
-
-        <p className="mt-7 font-semibold text-white">{site.nome}</p>
+        <p className="mt-6 font-semibold text-white">{site.nome}</p>
         <p className="mt-1 text-sm text-nevoa">
           Professor responsável: {site.responsavel} · WhatsApp{" "}
           {site.whatsappFormatado}
@@ -68,8 +41,8 @@ export default function Contato() {
 
         <div
           data-reveal="fade-up"
-          style={{ "--reveal-delay": "210ms" } as CSSProperties}
-          className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
+          style={{ "--reveal-delay": "150ms" } as CSSProperties}
+          className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
         >
           <a
             href={participarUrl}

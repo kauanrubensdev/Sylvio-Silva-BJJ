@@ -95,7 +95,7 @@ export default function Gallery() {
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           {galeria.map((f, n) => {
             const layout = layoutGrades[n] ?? fallbackLayout;
             return (

@@ -108,12 +108,12 @@ export default function Hero() {
               </div>
             </div>
 
-            <h1 className="font-hero text-[clamp(2.35rem,9.8vw,3.35rem)] leading-[0.89] font-extrabold tracking-[-0.005em] uppercase italic drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-[clamp(3.3rem,8.4vw,4.5rem)] sm:leading-[0.87] lg:text-[clamp(3.75rem,min(5.7vw,9.2svh),6.1rem)]">
+            <h1 className="font-hero text-[clamp(2.35rem,9.8vw,3.35rem)] leading-[0.98] font-extrabold tracking-[-0.005em] uppercase italic drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-[clamp(3.3rem,8.4vw,4.5rem)] sm:leading-[0.96] lg:text-[clamp(3.75rem,min(5.7vw,9.2svh),6.1rem)] lg:leading-[0.95]">
               <span className="block text-white">
                 Para muitos,
                 <br />o chão é o fim.
               </span>
-              <span className="mt-1.5 block text-ouro sm:mt-2 lg:mt-2.5">
+              <span className="mt-2 block text-ouro sm:mt-2.5 lg:mt-3">
                 Para nós,
                 <br />é só o começo.
               </span>
@@ -126,10 +126,10 @@ export default function Hero() {
 
             <div className="mt-5 flex w-[min(100%,14.5rem)] flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-3 lg:mt-7">
               <a
-                href="#projeto"
+                href="#turmas"
                 className="btn btn-ouro min-h-11 w-full px-4 py-2.5 text-xs sm:min-h-[3.125rem] sm:w-auto sm:px-6 sm:py-3 sm:text-sm"
               >
-                Conheça nosso projeto
+                Quero participar
               </a>
               <a
                 href="#apoiar"

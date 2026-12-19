@@ -64,7 +64,7 @@ export default function PixDoacao() {
     <div
       id="doar-pix"
       data-reveal="fade-up"
-      className="mt-14 scroll-mt-[calc(var(--header-h)+1.5rem)] border border-t-2 border-ouro/35 border-t-ouro bg-black p-6 sm:p-8 lg:mt-16 lg:p-10"
+      className="mt-10 scroll-mt-[calc(var(--header-h)+1.5rem)] border border-t-2 border-ouro/35 border-t-ouro bg-black p-6 sm:p-8 lg:mt-12 lg:p-10"
     >
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
@@ -106,11 +106,14 @@ export default function PixDoacao() {
               )}
               <span>{copiado ? "Código Pix copiado!" : "Copiar código Pix"}</span>
             </button>
+            <p className="mt-2.5 text-xs leading-relaxed text-nevoa sm:text-sm">
+              Cole o código na opção Pix Copia e Cola do aplicativo do seu banco.
+            </p>
           </div>
 
           <output
             aria-live="polite"
-            className="mt-3 block min-h-5 text-sm text-ouro"
+            className="mt-2 block min-h-5 text-sm text-ouro"
           >
             {mensagem}
           </output>
