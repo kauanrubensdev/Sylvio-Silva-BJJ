@@ -32,32 +32,32 @@ export const sylvioHero = {
 const catalogo = {
   infantil: {
     src: turmaInfantil,
-    alt: "Crianças do projeto sorrindo e posando com a equipe no tatame",
+    alt: "Crianças e instrutores do Projeto Social Sylvio Silva reunidos no tatame em Santa Luzia",
     categoria: "Alunos",
     posicao: "50% 60%",
   },
   juvenil: {
     src: turmaJuvenil,
-    alt: "Adolescentes e crianças do projeto, de kimono, reunidos no tatame",
+    alt: "Professor Sylvio Silva com crianças e adolescentes de kimono no tatame do Projeto Social Sylvio Silva",
     categoria: "Alunos",
     posicao: "50% 66%",
   },
   completa: {
     src: equipeCompleta,
-    alt: "Alunos de diferentes idades e equipe do Projeto Social Sylvio Silva reunidos no tatame",
+    alt: "Professor Sylvio Silva e alunos de diferentes idades reunidos no tatame do Projeto Social Sylvio Silva",
     categoria: "Alunos",
     posicao: "50% 58%",
   },
   medalhas: {
     src: equipeMedalhas,
-    alt: "Alunos do projeto reunidos no tatame, alguns exibindo medalhas",
+    alt: "Professor Sylvio Silva e alunos do projeto exibindo medalhas de Jiu-Jitsu no tatame",
     categoria: "Conquistas",
     posicao: "50% 54%",
   },
   podio: {
     src: competicaoPodioRecorte,
     ampliada: competicaoPodio,
-    alt: "Alunos do projeto com medalhas no pódio de uma competição de Jiu-Jitsu",
+    alt: "Professor Sylvio Silva e alunos do projeto com medalhas no pódio de competição de Jiu-Jitsu",
     categoria: "Competições",
     posicao: "50% 56%",
   },

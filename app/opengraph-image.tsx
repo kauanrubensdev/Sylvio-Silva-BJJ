@@ -5,12 +5,12 @@ import { join } from "node:path";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "Projeto Social Sylvio Silva — Jiu-Jitsu em Santa Luzia, MG";
+  "Professor Sylvio Silva e alunos do Projeto Social Sylvio Silva reunidos no tatame em Santa Luzia, MG";
 
 export default async function Og() {
   const root = process.cwd();
   const [fotoBuf, logoBuf, fontBuf] = await Promise.all([
-    readFile(join(root, "public/fotos/turma-infantil.jpg")),
+    readFile(join(root, "public/fotos/turma-juvenil.jpg")),
     readFile(join(root, "public/marca/logo.png")),
     readFile(
       join(
@@ -38,16 +38,16 @@ export default async function Og() {
       <img
         src={fotoData}
         alt=""
-        width={1200}
-        height={630}
+        width={780}
+        height={616}
         style={{
           position: "absolute",
           top: 0,
-          left: 0,
-          width: 1200,
-          height: 630,
+          right: 0,
+          width: 780,
+          height: 616,
           objectFit: "cover",
-          objectPosition: "50% 42%",
+          objectPosition: "50% 56%",
         }}
       />
       <div
@@ -56,9 +56,9 @@ export default async function Og() {
           top: 0,
           left: 0,
           width: 1200,
-          height: 630,
+          height: 616,
           background:
-            "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.42) 100%)",
+            "linear-gradient(90deg, #000000 0%, #000000 36%, rgba(0,0,0,0.88) 46%, rgba(0,0,0,0.38) 62%, rgba(0,0,0,0.12) 100%)",
         }}
       />
       <div
@@ -75,24 +75,24 @@ export default async function Og() {
       <div
         style={{
           position: "relative",
-          width: 1200,
+          width: 620,
           height: 616,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
+          padding: "52px 56px",
         }}
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoData} alt="" width={132} height={132} />
+          <img src={logoData} alt="" width={128} height={128} />
         </div>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 14,
+            gap: 16,
           }}
         >
           <div
@@ -100,23 +100,25 @@ export default async function Og() {
               display: "flex",
               flexDirection: "column",
               fontFamily: "Bebas",
-              fontSize: 78,
-              lineHeight: 0.94,
+              fontSize: 66,
+              lineHeight: 0.96,
             }}
           >
-            <span style={{ color: "#ffffff" }}>PARA MUITOS, O CHÃO É O FIM.</span>
-            <span style={{ color: "#f2b807" }}>PARA NÓS, É SÓ O COMEÇO.</span>
+            <span style={{ color: "#ffffff" }}>PARA MUITOS,</span>
+            <span style={{ color: "#ffffff" }}>O CHÃO É O FIM.</span>
+            <span style={{ color: "#f2b807", marginTop: 6 }}>PARA NÓS,</span>
+            <span style={{ color: "#f2b807" }}>É SÓ O COMEÇO.</span>
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: 24,
-              letterSpacing: "0.08em",
+              fontSize: 21,
+              letterSpacing: "0.06em",
               color: "#e5e5e5",
               fontWeight: 600,
             }}
           >
-            Projeto Social Sylvio Silva • São Benedito, Santa Luzia — MG
+            Projeto Social Sylvio Silva • Santa Luzia — MG
           </div>
         </div>
       </div>

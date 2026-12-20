@@ -9,6 +9,7 @@ export type Parceiro = {
 
 export const site = {
   nome: "Projeto Social Sylvio Silva",
+  nomeAlternativo: "Projeto Social Sylvio Silva BJJ",
   responsavel: "Sylvio Silva",
   url: "https://www.projetosylviosilva.site",
   local: "Rua do Divino, 740 — São Benedito, Santa Luzia/MG",
